@@ -1,15 +1,11 @@
 <?php
 
+use App\Http\Controllers\FilmController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/movie', function () {
-    return view('movie.index', ['title' => 'Movie']);
-});
-
-Route::get('/movie/create', function () {
-    return view('movie.create', ['title' => 'Create Movie']);
-});
+Route::get('/film', [FilmController::class, 'index']);
+Route::get('/film/create', [FilmController::class, 'create']);
