@@ -13,10 +13,9 @@ class FilmController extends Controller
      */
     public function index()
     {
-     return view('film.index', [
-        'title' => 'film',
-        'films' => film::all(),
-        ]);
+    $title = 'film';
+    $films = film::all();
+    return view('film.index', compact('title', 'films'));
     }
 
     /**
@@ -38,9 +37,10 @@ class FilmController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(film $film)
+    public function show ($id)
     {
-        //
+        $film = film::findOrFail($id);
+        return view('film.show', compact('film'));
     }
 
     /**
